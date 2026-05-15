@@ -16,14 +16,90 @@
  ******************************************************************************
  */
 
+
 #include <stdint.h>
 
-#if !defined(__SOFT_FP__) && defined(__ARM_FP)
-  #warning "FPU is not initialized, but the project is compiling for an FPU. Please initialize the FPU before use."
-#endif
+// *************** DEFINICION DE VARIABLES GLOBALES*************
 
-int main(void)
-{
-    /* Loop forever */
-	for(;;);
+uint8_t numero1 = 0;
+uint8_t numero2 = 0;
+uint8_t numero3 = 0;
+uint8_t numero4 = 0;
+uint8_t optionCalc = 2;
+uint16_t resultado = 0;
+uint8_t resultado2 = 0;
+uint8_t resultado3 = 0;
+uint8_t resutlado4 = 0;
+uint8_t resultado5 = 0;
+
+
+
+enum {
+	suma = 0,
+	resta = 1,
+	multiplicacion = 2,
+	division,
+	modulo
+};
+
+//**************** CABECERAS DE FUNCIONES ***************
+
+
+void FuncionCalcular (void);
+
+
+//************************* MAIN ************************
+
+
+int main(void){
+	while(1){
+
+numero1=19;
+numero2=5;
+FuncionCalcular();
+optionCalc ++;
+numero1 ++;
+numero2--;
+
+	}
 }
+
+
+
+//****************** DEFINICION FUNCIONES ***************
+
+void FuncionCalcular (void){
+	switch(optionCalc){
+	case 0:{
+		resultado = numero1 + numero2;
+		break;
+	}
+	case 1:{
+		resultado = numero1 - numero2;
+		break;
+	}
+	case 2:{
+		resultado = numero1 * numero2;
+		break;
+	}
+	case 3:{
+		resultado = numero1 / numero2;
+		break;
+	}
+	}
+	}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
