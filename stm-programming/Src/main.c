@@ -21,75 +21,23 @@
 
 // *************** DEFINICION DE VARIABLES GLOBALES*************
 
-uint8_t numero1 = 0;
-uint8_t numero2 = 0;
-uint8_t numero3 = 0;
-uint8_t numero4 = 0;
-uint8_t optionCalc = 2;
-uint16_t resultado = 0;
-uint8_t resultado2 = 0;
-uint8_t resultado3 = 0;
-uint8_t resutlado4 = 0;
-uint8_t resultado5 = 0;
+uint8_t a = 255;  //****
+uint16_t b = 255;
+uint32_t c = 255;
+uint8_t d = 256;
 
 
+int main (void){
 
-enum {
-	suma = 0,
-	resta = 1,
-	multiplicacion = 2,
-	division,
-	modulo
-};
+	dec;
+	hex;
+	bin;
 
-//**************** CABECERAS DE FUNCIONES ***************
-
-
-void FuncionCalcular (void);
-
-
-//************************* MAIN ************************
-
-
-int main(void){
 	while(1){
 
-numero1=19;
-numero2=5;
-FuncionCalcular();
-optionCalc ++;
-numero1 ++;
-numero2--;
-
 	}
+	return 0;
 }
-
-
-
-//****************** DEFINICION FUNCIONES ***************
-
-void FuncionCalcular (void){
-	switch(optionCalc){
-	case 0:{
-		resultado = numero1 + numero2;
-		break;
-	}
-	case 1:{
-		resultado = numero1 - numero2;
-		break;
-	}
-	case 2:{
-		resultado = numero1 * numero2;
-		break;
-	}
-	case 3:{
-		resultado = numero1 / numero2;
-		break;
-	}
-	}
-	}
-
-
 
 
 
