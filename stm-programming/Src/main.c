@@ -18,30 +18,119 @@
 
 
 #include <stdint.h>
+#include <stm32f4xx.h>
+
+
 
 // *************** DEFINICION DE VARIABLES GLOBALES*************
 
 uint8_t a = 255;  //****
 uint16_t b = 255;
 uint32_t c = 255;
-uint8_t d = 256;
+int8_t d = 255;
 
 
 int main (void){
 
-	dec;
-	hex;
-	bin;
+	//*****Activando la señal del reloj*************//
 
+	RCC->AHB1ENR |= RCC_AHB1ENR_GPIOAEN;
+
+	//*Configurando el pin A5 como salida*//
+
+	GPIOA->MODER |= (0b01 << GPIO_MODER_MODE5_Pos);
+
+	//*	Configurando el pin A5 como salida push-pull*//
+
+	GPIOA->OTYPER &= ~(GPIO_OTYPER_OT5);
+
+	//*Configurando la velocidad como fast*//
+
+	GPIOA->OSPEEDR |= (0b01 << GPIO_OSPEEDR_OSPEED5_Pos);
+
+	/*  Configurando el TIM3 */
+	/*  Encendemos la señal del reloj del TIM3  */
+
+	RCC->APB1ENR &= ~(RCC_APB1ENR_TIM3EN);
+
+	/* Activamos la señal del reloj*/
+
+	RCC->APB1ENR |= RCC_APB1ENR_TIM3EN;
+
+	/*COnfiguracion del prescaler para que el CNT se incremente cada 0.1 ms */
+
+	TIM3->PSC = (1600 -1);
+
+	/*  Cargamos el valor en el ARR para que se generen interrupciones cada 325 ms  */
+
+	TIM3->ARR = (3250 -1);
+
+	/* Reiniciamos el contador */
+
+	TIM3->CNT = 0;
+
+	/* Limpiamos la bandera de la interrupcion debido a una actualizacion  */
+
+	TIM3->SR &= ~(TIM_SR_UIF);
+
+	/* Activamos la iterrupcion tipo update-event */
+	/* Limpiamos la posicion */
+
+	TIM3->DIER |= (TIM3_DIER_UIE);
+
+	/* Activamos la interrupcion */
+
+	TIM3->DIER |=(TIM_DIER_UIE);
+
+	/* Matriculando la interrupcion TIM3 en el NVIC, para que sea reconocida */
+
+	__NVIC_EnableIRQ(TIM3_IRQn);
+
+	/* Configurar la direccion en la que el controlador cuenta */
+
+	TIM3->CR1 &= ~(TIM_CR1_DIR);
+
+	/* Activamos la precarga del ARR */
+	/* Limpiamos la posicion ARPE */
+	TIM3->CR1 &= ~(TIM_CR1_ARPE);
+
+	/* Activamos la precarga */
+	TIM3->CR1 |= (TIM_CR1_DIR);
+
+	/*Activamos el contador, para que la señal del reloj se comience a propagar */
+
+	TIM3->CR1 |= TIM_CR1_DIR;
+
+	/* Loop forever */
 	while(1){
 
+		/* Toggle LED */
+		GPIOA->ODR ^= GPIO_ODR_OD5; //  |= OR, &= AND, ^= XOR
+
+		delay_Ms(160000);
+
 	}
-	return 0;
+}
+
+/* Funcion ISR para el TIM3
+ * En general, toda funcion ISR no retorna nada (void) y no recibe parametros
+ */
+void TIM3_IRQHandler(void){
+
+	/*verificar que genero la interrupcion*/
+	if(TIM3->SR && TIM_SR_UIF){
+	/*Realizamos una accion e respuesta a la interrupcion
+	 * en este caso un toogle */
+		GPIOA->ODR ^= GPIOA
+	}
 }
 
 
-
-
+/* --- Funcion Implementations --- */
+void delay_Ms(uint32_t time_delay)
+{
+	for(counter = 0; counter < time_delay; counter++);
+}
 
 
 
